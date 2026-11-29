@@ -29,7 +29,7 @@ test('shows the real biography while Firebase auth and content are still loading
   getDoc.mockReturnValue(new Promise(() => {}));
   renderHome();
   expect(screen.getByRole('heading', { name: profile.name })).toBeInTheDocument();
-  expect(screen.getByText(/I now live in New York City and work on the evaluations team at General Intuition/)).toBeInTheDocument();
+  expect(screen.getByText(/I now live in New York City and work in evaluations at General Intuition/)).toBeInTheDocument();
   expect(screen.queryByText('Welcome to my portfolio.')).not.toBeInTheDocument();
   expect(screen.queryByText('Loading...')).not.toBeInTheDocument();
 });
@@ -39,7 +39,7 @@ test('keeps the biography and concise search description when Firebase fails', a
   getDoc.mockRejectedValue(new Error('Offline'));
   renderHome();
   await waitFor(() => expect(errorLog).toHaveBeenCalled());
-  expect(screen.getByText(/evaluations team at General Intuition/)).toBeInTheDocument();
+  expect(screen.getByText(/in evaluations at General Intuition/)).toBeInTheDocument();
   await waitFor(() => {
     expect(document.title).toBe(profile.title);
     expect(document.querySelector('meta[name="description"]').content).toBe(profile.description);
